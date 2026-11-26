@@ -1,17 +1,5 @@
 {
-  "seo": {
-    "title": "Realizacje — budowy i wnętrza | New Ones Poznań",
-    "description": "Galeria realizacji New Ones: budowy obiektów mieszkalnych i usługowych oraz wykończenia wnętrz pod klucz w Poznaniu i okolicach."
-  },
-  "hero": {
-    "eyebrow": "Realizacje",
-    "title": "Nasze realizacje",
-    "text": "Wybierz galerię: budowy od podstaw albo wykończone wnętrza.",
-    "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=75"
-  },
   "builds": {
-    "tile_text": "Od fundamentów po stan deweloperski",
-    "tile_image": "https://images.unsplash.com/photo-1667207591353-0e6d4412ea37?auto=format&fit=crop&w=1800&q=75",
     "photos": [
       {
         "image": "https://images.unsplash.com/photo-1621511075938-f03482369feb?auto=format&fit=crop&w=1800&q=75",
@@ -45,12 +33,16 @@
         "image": "https://images.unsplash.com/photo-1563166423-482a8c14b2d6?auto=format&fit=crop&w=1800&q=75",
         "alt": ""
       }
-    ]
+    ],
+    "tile_text": "Od fundamentów po stan deweloperski",
+    "tile_image": "https://images.unsplash.com/photo-1667207591353-0e6d4412ea37?auto=format&fit=crop&w=1800&q=75"
   },
   "interiors": {
-    "tile_text": "Wykończenia pod klucz",
-    "tile_image": "https://images.unsplash.com/photo-1603072845032-7b5bd641a82a?auto=format&fit=crop&w=1800&q=75",
     "photos": [
+      {
+        "image": "/assets/img/uploads/6332-1024x775.webp",
+        "alt": ""
+      },
       {
         "image": "https://images.unsplash.com/photo-1628592102751-ba83b0314276?auto=format&fit=crop&w=1800&q=75",
         "alt": ""
@@ -83,6 +75,18 @@
         "image": "https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=1800&q=75",
         "alt": ""
       }
-    ]
+    ],
+    "tile_text": "Wykończenia pod klucz",
+    "tile_image": "https://images.unsplash.com/photo-1603072845032-7b5bd641a82a?auto=format&fit=crop&w=1800&q=75"
+  },
+  "hero": {
+    "eyebrow": "Realizacje",
+    "title": "Nasze realizacje",
+    "text": "Wybierz galerię: budowy od podstaw albo wykończone wnętrza.",
+    "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=75"
+  },
+  "seo": {
+    "title": "Realizacje — budowy i wnętrza | New Ones Poznań",
+    "description": "Galeria realizacji New Ones: budowy obiektów mieszkalnych i usługowych oraz wykończenia wnętrz pod klucz w Poznaniu i okolicach."
   }
 }

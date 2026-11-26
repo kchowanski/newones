@@ -1,0 +1,59 @@
+{
+  "seo": {
+    "title": "Wykończenia wnętrz pod klucz — New Ones Poznań",
+    "description": "Wykończenia wnętrz pod klucz w Poznaniu: analiza projektu, zamówienie materiałów, instalacje, prace przygotowawcze, wykończeniowe i montażowe — oraz sprzątanie po remoncie."
+  },
+  "hero": {
+    "eyebrow": "Wykończenia",
+    "title": "Od surowych ścian po gotowe do zamieszkania przestrzenie",
+    "text": "Wykończenia wnętrz pod klucz — z dbałością o każdy niuans.",
+    "image": "https://images.unsplash.com/photo-1628592102751-ba83b0314276?auto=format&fit=crop&w=1800&q=75"
+  },
+  "process": {
+    "eyebrow": "Wykończenie krok po kroku",
+    "title": "Wykończenie, które nie wykańcza Inwestora",
+    "lead": "Staramy się udowodnić, że proces wykończenia lokalu nie zawsze musi wykańczać Inwestora. Pilnujemy detali i dbamy o precyzję na każdym kroku, pracując z najlepszymi na sprawdzonych materiałach. Jak to wygląda w praktyce?",
+    "steps": [
+      {
+        "title": "Analiza potrzeb, weryfikacja projektu i przygotowanie",
+        "body": "Gdy przychodzisz do nas z projektem realizacyjnym, w pierwszej kolejności sprawdzamy, czy to, co przyjął papier, uda się wykonać na budowie. A może inaczej — jakim nakładem sił uda się to wykonać, bo dla nas nie ma rzeczy niemożliwych!\n\nNastępnie ustalamy poszczególne etapy działania, omawiamy możliwe warianty i dopracowujemy szczegóły, aby efekt końcowy był dokładnie taki, jaki sobie wymarzyłeś. Na podstawie tej wiedzy przesyłamy ofertę na realizację prac. Po jej akceptacji masz pewność, że ekipa New Ones zrobi wszystko, by realizacja była przyjemnym spacerem przez Twój projekt, a nie drogą przez mękę."
+      },
+      {
+        "title": "Zamówienie materiałów",
+        "body": "Na podstawie przekazanego zestawienia materiałowego lub po prostu ustaleń na linii Inwestor–Wykonawca zabieramy się za organizację i dostawę materiałów niezbędnych do wbudowania. Robimy to z dwóch powodów: aby uniknąć zamówienia niewłaściwych elementów lub w niewłaściwym terminie oraz by maksymalnie zdjąć obowiązki z Inwestora.\n\nZ doświadczenia wiemy, że to znacznie usprawnia realizację. To na naszej głowie spoczywa terminowe zamówienie, dostawa i rozładunek materiałów."
+      },
+      {
+        "title": "Zmiany instalacji elektrycznych i sanitarnych",
+        "body": "Realizację zazwyczaj zaczynamy od wykonania zmian w instalacjach sanitarnych i elektrycznych. To my organizujemy elektryka i hydraulika, nadzorujemy poprawność wykonanych prac i dbamy o to, by w kolejnych etapach nie wystąpiły kolizje i niezgodności."
+      },
+      {
+        "title": "Prace przygotowawcze",
+        "body": "Kolejnym krokiem jest wykonanie wszelkiego rodzaju zabudów, sufitów podwieszanych w systemie G-K, zmian układu ścian oraz uzupełnienie bruzd i ubytków powstałych podczas wprowadzania zmian. Ściany i sufity przygotowujemy pod nałożenie mas wykończeniowych, a łazienki zabezpieczamy warstwą hydroizolacyjną przed ułożeniem okładzin."
+      },
+      {
+        "title": "Właściwe prace wykończeniowe",
+        "body": "Dopiero w tak przygotowanym lokalu można rozpocząć właściwe prace wykończeniowe. Szpachlujemy, malujemy, montujemy sztukaterie i dekory. Układamy kafle, panele, deski, a także okładziny w formie mas bezspoinowych."
+      },
+      {
+        "title": "Prace montażowe",
+        "body": "Montujemy listwy, drzwi, oświetlenie i akcesoria wyposażeniowe, a także armaturę sanitarną i osprzęt elektryczny. W razie potrzeby dostarczymy również meble na wymiar, lustra i kabiny prysznicowe wykonane z precyzyjną dokładnością, balustrady szklane i drewniane oraz wykonamy okładziny schodowe. Wszystko to sprawi, że Twój lokal będzie jeszcze bardziej gotowy na przeprowadzkę."
+      },
+      {
+        "title": "Niuanse",
+        "badge": "Nasz numer popisowy",
+        "featured": true,
+        "body": "To, czym zawsze zaskakujemy klientów — detale wykończeniowe i porządek po zrealizowanych pracach. Nie musisz się martwić, skąd wziąć siły na mycie podłóg, okien i porządkowanie lokalu po remoncie. U nas to standard: lokal jest uprzątnięty, śmieci wyniesione, a okna i podłogi umyte, abyś mógł się w pełni skupić na tym, co naprawdę ważne. A zaoszczędzony czas możesz wykorzystać na polecenie ekipy New Ones znajomemu :)"
+      }
+    ],
+    "image": "https://images.unsplash.com/photo-1618832515490-e181c4794a45?auto=format&fit=crop&w=1800&q=75",
+    "image_alt": "Wnętrze wykończone przez New Ones",
+    "caption": "Realizacja New Ones"
+  },
+  "next": {
+    "eyebrow": "Zobacz efekty",
+    "title": "Wnętrza, które oddaliśmy klientom",
+    "lead": "Najlepiej o naszej pracy świadczą zdjęcia — zajrzyj do galerii wnętrz.",
+    "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1800&q=75",
+    "image_alt": "Detal wykończenia łazienki"
+  }
+}

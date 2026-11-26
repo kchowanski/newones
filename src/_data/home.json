@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "New Ones — budowa i wykończenia wnętrz pod klucz | Poznań",
+    "description": "New Ones — generalny wykonawca z Poznania. Budowa lokali mieszkalnych i usługowych od fundamentów oraz kompleksowe wykończenia wnętrz pod klucz.",
+    "og_title": "New Ones — Budujemy od podstaw. Wykańczamy pod klucz.",
+    "og_description": "Kompleksowa realizacja budowy i wykończenia wnętrz w Poznaniu i okolicach."
+  },
+  "hero": {
+    "brand": "New Ones · Poznań",
+    "title": "Budujemy od podstaw.",
+    "title_accent": "Wykańczamy pod klucz.",
+    "lead": "Usługi kompleksowej realizacji budowy i wykończenia wnętrz — dla nas liczy się każdy **NIUANS**!",
+    "image": "https://images.unsplash.com/photo-1728721529009-bfaab6fcc8e6?auto=format&fit=crop&w=1800&q=80",
+    "image_alt": "Nowoczesny przeszklony dom o zmroku"
+  },
+  "services": {
+    "eyebrow": "Co robimy",
+    "title": "Jeden wykonawca. Od wykopu po przeprowadzkę.",
+    "build_text": "Lokale mieszkalne, usługowe i inne obiekty — od fundamentów po stan deweloperski.",
+    "build_image": "https://images.unsplash.com/photo-1621511075938-f03482369feb?auto=format&fit=crop&w=1800&q=75",
+    "finish_text": "Od surowych ścian po przestrzeń gotową do zamieszkania.",
+    "about_text": "Zespół fachowców, dla których budownictwo to rzemiosło.",
+    "gallery_text": "Zobacz nasze budowy i wnętrza."
+  },
+  "about": {
+    "eyebrow": "O nas",
+    "title": "Rzemiosło, które wymaga precyzji — nie tylko siły.",
+    "lead": "W New Ones bierzemy pełną odpowiedzialność za powierzony projekt. Niezależnie od tego, czy budujemy obiekt od zera, czy wykańczamy mikrokawalerkę — stawiamy na nowoczesne technologie, odpowiednią organizację i terminowość.",
+    "text": "Prowadzimy Cię przez cały proces inwestycyjny, zdejmując z Twoich barków ciężar koordynacji prac.",
+    "image": "https://images.unsplash.com/photo-1674649207083-281c2517ab49?auto=format&fit=crop&w=1800&q=75",
+    "image_alt": "Ekipa New Ones przy pracy"
+  },
+  "nuance": {
+    "eyebrow": "Niuanse — nasz numer popisowy",
+    "title": "Oddajemy lokal czysty i gotowy do życia.",
+    "text": "Detale wykończeniowe i porządek po zakończonych pracach to nasz standard. Lokal jest uprzątnięty, śmieci wyniesione, a okna i podłogi umyte — abyś mógł się w pełni skupić na tym, co naprawdę ważne."
+  },
+  "realizations": {
+    "eyebrow": "Realizacje",
+    "title": "Zobacz, co już zbudowaliśmy",
+    "build_image": "https://images.unsplash.com/photo-1593786267440-550458cc882a?auto=format&fit=crop&w=1800&q=75",
+    "interior_image": "https://images.unsplash.com/photo-1682184805271-11671b7ecf4c?auto=format&fit=crop&w=1800&q=75"
+  }
+}

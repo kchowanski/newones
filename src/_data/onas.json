@@ -1,0 +1,47 @@
+{
+  "seo": {
+    "title": "O nas — New Ones | Budowa i wykończenia Poznań",
+    "description": "Poznaj zespół New Ones — fachowców z Poznania, którzy biorą pełną odpowiedzialność za budowę i wykończenie Twojej inwestycji."
+  },
+  "hero": {
+    "eyebrow": "O nas",
+    "title": "Budownictwo to dla nas rzemiosło",
+    "text": "Precyzja, organizacja i terminowość — na każdym etapie inwestycji.",
+    "image": "https://images.unsplash.com/photo-1591588582259-e675bd2e6088?auto=format&fit=crop&w=1800&q=75"
+  },
+  "intro": {
+    "eyebrow": "Kim jesteśmy",
+    "title": "Pełna odpowiedzialność za Twój projekt",
+    "lead": "Jesteśmy zespołem fachowców, dla których budownictwo to rzemiosło wymagające precyzji, a nie tylko siły. W New Ones bierzemy pełną odpowiedzialność za powierzony projekt.",
+    "text": "Niezależnie od tego, czy budujemy obiekt od zera, czy wykańczamy mikrokawalerkę — stawiamy na nowoczesne technologie, odpowiednią organizację i terminowość. Prowadzimy Cię przez cały proces inwestycyjny, zdejmując z Twoich barków ciężar koordynacji prac.",
+    "image": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=75",
+    "image_alt": "Zespół New Ones na budowie"
+  },
+  "team": {
+    "eyebrow": "Zespół",
+    "title": "Ludzie, którzy za tym stoją",
+    "people": [
+      {
+        "name": "Robert Majdecki",
+        "role": "Współwłaściciel",
+        "photo": "/assets/img/placeholder.svg",
+        "bio": "Krótki opis — doświadczenie, specjalizacja, za co odpowiada w firmie. (Tekst do uzupełnienia.)"
+      },
+      {
+        "name": "Mateusz Sobczyk",
+        "role": "Współwłaściciel",
+        "photo": "/assets/img/placeholder.svg",
+        "bio": "Krótki opis — doświadczenie, specjalizacja, za co odpowiada w firmie. (Tekst do uzupełnienia.)"
+      }
+    ]
+  },
+  "values": {
+    "eyebrow": "Na czym się opieramy",
+    "title": "Jak pracujemy",
+    "items": [
+      { "title": "Nowoczesne technologie", "text": "Stosujemy sprawdzone materiały i aktualne rozwiązania techniczne." },
+      { "title": "Organizacja", "text": "Koordynujemy wszystkie ekipy i dostawy, żebyś nie musiał tego robić Ty." },
+      { "title": "Terminowość", "text": "Ustalamy harmonogram i trzymamy się go — od pierwszego dnia do odbioru." }
+    ]
+  }
+}

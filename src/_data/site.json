@@ -1,0 +1,18 @@
+{
+  "name": "New Ones",
+  "description": "Budowa lokali mieszkalnych i usługowych oraz wykończenia wnętrz pod klucz.",
+  "footer_tagline": "Budujemy od podstaw. Wykańczamy pod klucz. Dla nas liczy się każdy niuans.",
+  "street": "ul. Św. Marcin 29/8",
+  "postal_code": "61-806",
+  "city": "Poznań",
+  "nip": "783 189 66 46",
+  "email": "biuro@newones.pl",
+  "phones": ["726 186 753", "791 906 032"],
+  "region": "Poznań i okolice",
+  "facebook": "https://www.facebook.com/p/New-Ones-61559573675884/",
+  "instagram": "https://www.instagram.com/new_ones_poznan/",
+  "cta_title": "Planujesz budowę lub wykończenie?",
+  "cta_text": "Zadzwoń — omówimy Twój projekt i przygotujemy ofertę.",
+  "quote_subject": "Zapytanie o wycenę — strona www",
+  "quote_body": "Dzień dobry,\n\nproszę o wycenę prac:\n- lokalizacja inwestycji:\n- rodzaj prac (budowa / wykończenie / oba):\n- metraż:\n- stan obecny (np. stan deweloperski):\n- planowany termin rozpoczęcia:\n\nTelefon kontaktowy:\n"
+}

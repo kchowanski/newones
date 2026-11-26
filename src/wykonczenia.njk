@@ -1,0 +1,42 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "wykonczenia.html",
+  eleventyComputed: { seo: (data) => data.wykonczenia.seo },
+}
+---
+{%- from "macros.njk" import img, pageHero, steps -%}
+{%- set d = wykonczenia -%}
+{{ pageHero(d.hero) }}
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">{{ d.process.eyebrow }}</span>
+          <h2>{{ d.process.title }}</h2>
+          <p class="lead">{{ d.process.lead }}</p>
+        </div>
+
+        <div class="process">
+{{ steps(d.process.steps) }}
+          <figure class="process__aside">
+            {{ img(d.process.image, d.process.image_alt, "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}
+            <figcaption>{{ d.process.caption }}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="wrap split">
+        <div class="split__media">
+          {{ img(d.next.image, d.next.image_alt, "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}
+        </div>
+        <div>
+          <span class="eyebrow">{{ d.next.eyebrow }}</span>
+          <h2>{{ d.next.title }}</h2>
+          <p class="lead">{{ d.next.lead }}</p>
+          <a class="btn" href="realizacje.html#wnetrza">Galeria wnętrz <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,350 @@
+# Konfiguracja panelu (Sveltia CMS) — co i jak można edytować na stronie.
+# Dokumentacja: https://sveltiacms.app/en/docs
+
+backend:
+  name: github
+  repo: kchowanski/newones
+  branch: main
+  # Logowanie tokenem GitHub (bez serwera). Instrukcja w README → „Panel do edycji”.
+  auth_methods: [token]
+  commit_messages:
+    create: "Panel: dodano {{collection}} „{{slug}}”"
+    update: "Panel: zmiana — {{collection}} / {{slug}}"
+    delete: "Panel: usunięto {{collection}} „{{slug}}”"
+    uploadMedia: "Panel: nowe zdjęcie {{path}}"
+    deleteMedia: "Panel: usunięto zdjęcie {{path}}"
+
+# Zdjęcia wgrywane przez panel
+media_folder: assets/img/uploads
+public_folder: /assets/img/uploads
+media_libraries:
+  all:
+    # Zmniejszenie i konwersja do WebP w przeglądarce, PRZED wysłaniem do repozytorium.
+    # Usuwa też metadane EXIF (m.in. lokalizację GPS z telefonu).
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2400
+        height: 2400
+    slugify_filename: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Pola używane w kilku miejscach
+x-seo: &seo
+  name: seo
+  label: Google (tytuł i opis w wynikach wyszukiwania)
+  widget: object
+  collapsed: true
+  fields:
+    - { name: title, label: Tytuł karty / wyniku w Google, widget: string }
+    - { name: description, label: Opis w Google (do ~160 znaków), widget: text }
+
+x-hero: &hero
+  name: hero
+  label: Baner na górze strony
+  widget: object
+  fields:
+    - { name: eyebrow, label: Mały napis nad tytułem, widget: string }
+    - { name: title, label: Tytuł, widget: string }
+    - { name: text, label: Podtytuł, widget: string }
+    - { name: image, label: Zdjęcie w tle, widget: image }
+
+x-steps: &steps
+  name: steps
+  label: Etapy (rozwijane)
+  label_singular: etap
+  widget: list
+  collapsed: true
+  summary: "{{fields.title}}"
+  fields:
+    - { name: title, label: Nazwa etapu, widget: string }
+    - { name: note, label: Dopisek w nawiasie (opcjonalnie), widget: string, required: false }
+    - { name: badge, label: Pomarańczowa plakietka (opcjonalnie), widget: string, required: false }
+    - { name: featured, label: Wyróżniony (pomarańczowa ramka), widget: boolean, required: false, default: false }
+    - name: body
+      label: Opis
+      widget: markdown
+      buttons: [bold, italic, link]
+      editor_components: []
+      hint: Pusta linia = nowy akapit.
+
+x-photo: &photo
+  - { name: image, label: Zdjęcie, widget: image }
+  - { name: alt, label: "Krótki opis zdjęcia (dla niewidomych i Google, opcjonalnie)", widget: string, required: false }
+
+collections:
+  # ————— Najczęściej używane: galerie —————
+  - name: realizacje
+    label: Realizacje (galerie)
+    icon: photo_library
+    editor: { preview: false }
+    files:
+      - name: realizacje
+        label: Realizacje — galerie zdjęć
+        file: src/_data/realizacje.json
+        format: json
+        fields:
+          - name: builds
+            label: Galeria „Budowy”
+            widget: object
+            fields:
+              - name: photos
+                label: Zdjęcia z budów
+                label_singular: zdjęcie
+                widget: list
+                add_to_top: true
+                hint: Nowe zdjęcia dodają się na początku galerii. Kolejność zmienisz, przeciągając.
+                fields: *photo
+              - { name: tile_text, label: Opis na kafelku, widget: string }
+              - { name: tile_image, label: Zdjęcie na kafelku, widget: image }
+          - name: interiors
+            label: Galeria „Wnętrza”
+            widget: object
+            fields:
+              - name: photos
+                label: Zdjęcia wnętrz
+                label_singular: zdjęcie
+                widget: list
+                add_to_top: true
+                hint: Nowe zdjęcia dodają się na początku galerii. Kolejność zmienisz, przeciągając.
+                fields: *photo
+              - { name: tile_text, label: Opis na kafelku, widget: string }
+              - { name: tile_image, label: Zdjęcie na kafelku, widget: image }
+          - *hero
+          - *seo
+
+  # ————— Treści podstron —————
+  - name: strony
+    label: Strony
+    icon: description
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Strona główna
+        file: src/_data/home.json
+        format: json
+        fields:
+          - name: hero
+            label: Baner główny
+            widget: object
+            fields:
+              - { name: brand, label: Mały napis nad tytułem, widget: string }
+              - { name: title, label: Tytuł — część biała, widget: string }
+              - { name: title_accent, label: Tytuł — część pomarańczowa, widget: string }
+              - { name: lead, label: Tekst pod tytułem, widget: text, hint: "**tak** = pogrubienie" }
+              - { name: image, label: Zdjęcie, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+          - name: services
+            label: Sekcja „Co robimy” (kafelki)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: build_text, label: Kafelek „Budowa od zera” — tekst, widget: text }
+              - { name: build_image, label: Kafelek „Budowa od zera” — zdjęcie, widget: image }
+              - { name: finish_text, label: Kafelek „Wykończenia” — tekst, widget: text }
+              - { name: about_text, label: Kafelek „O nas” — tekst, widget: text }
+              - { name: gallery_text, label: Kafelek „Realizacje” — tekst, widget: text }
+          - name: about
+            label: Sekcja „O nas”
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: lead, label: Tekst (większy), widget: text }
+              - { name: text, label: Tekst (mniejszy), widget: text }
+              - { name: image, label: Zdjęcie, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+          - name: nuance
+            label: Sekcja „Niuanse”
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: text, label: Tekst, widget: text }
+          - name: realizations
+            label: Sekcja „Realizacje”
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: build_image, label: Kafelek „Budowy” — zdjęcie, widget: image }
+              - { name: interior_image, label: Kafelek „Wnętrza” — zdjęcie, widget: image }
+          - name: seo
+            label: Google i udostępnianie (Facebook itp.)
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Tytuł karty / wyniku w Google, widget: string }
+              - { name: description, label: Opis w Google (do ~160 znaków), widget: text }
+              - { name: og_title, label: Tytuł przy udostępnianiu linku, widget: string }
+              - { name: og_description, label: Opis przy udostępnianiu linku, widget: text }
+
+      - name: onas
+        label: O nas
+        file: src/_data/onas.json
+        format: json
+        fields:
+          - *hero
+          - name: intro
+            label: Sekcja „Kim jesteśmy”
+            widget: object
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: lead, label: Tekst (większy), widget: text }
+              - { name: text, label: Tekst (mniejszy), widget: text }
+              - { name: image, label: Zdjęcie, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+          - name: team
+            label: Zespół
+            widget: object
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - name: people
+                label: Osoby
+                label_singular: osoba
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Imię i nazwisko, widget: string }
+                  - { name: role, label: Funkcja, widget: string }
+                  - { name: photo, label: "Zdjęcie (portret, pionowe 4:5)", widget: image, required: false }
+                  - { name: bio, label: Opis, widget: text }
+          - name: values
+            label: Sekcja „Jak pracujemy”
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - name: items
+                label: Punkty (numerowane automatycznie)
+                label_singular: punkt
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Tytuł, widget: string }
+                  - { name: text, label: Tekst, widget: text }
+          - *seo
+
+      - name: budowa
+        label: Budowa
+        file: src/_data/budowa.json
+        format: json
+        fields:
+          - *hero
+          - name: process
+            label: Etapy budowy
+            widget: object
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: lead, label: Wstęp, widget: text }
+              - *steps
+              - { name: image, label: Zdjęcie obok etapów, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+              - { name: caption, label: Podpis pod zdjęciem, widget: string }
+          - name: next
+            label: Sekcja „A potem?”
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: lead, label: Tekst, widget: text }
+              - { name: image, label: Zdjęcie, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+          - *seo
+
+      - name: wykonczenia
+        label: Wykończenia
+        file: src/_data/wykonczenia.json
+        format: json
+        fields:
+          - *hero
+          - name: process
+            label: Etapy wykończenia
+            widget: object
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: lead, label: Wstęp, widget: text }
+              - *steps
+              - { name: image, label: Zdjęcie obok etapów, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+              - { name: caption, label: Podpis pod zdjęciem, widget: string }
+          - name: next
+            label: Sekcja „Zobacz efekty”
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: Mały napis, widget: string }
+              - { name: title, label: Tytuł, widget: string }
+              - { name: lead, label: Tekst, widget: text }
+              - { name: image, label: Zdjęcie, widget: image }
+              - { name: image_alt, label: Opis zdjęcia, widget: string, required: false }
+          - *seo
+
+      - name: kontakt
+        label: Kontakt
+        file: src/_data/kontakt.json
+        format: json
+        fields:
+          - *hero
+          - name: people
+            label: Osoby do kontaktu
+            label_singular: osoba
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Imię i nazwisko, widget: string }
+              - { name: phone, label: Telefon, widget: string, required: false }
+              - { name: email, label: E-mail, widget: string, required: false }
+          - { name: quote_text, label: Tekst zachęty do wyceny, widget: text }
+          - *seo
+
+  # ————— Dane firmy (stopka, nagłówek, wszystkie strony) —————
+  - name: ustawienia
+    label: Dane firmy
+    icon: settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Dane firmy i stopka
+        file: src/_data/site.json
+        format: json
+        fields:
+          - { name: name, label: Nazwa firmy, widget: string }
+          - { name: street, label: Ulica i numer, widget: string }
+          - { name: postal_code, label: Kod pocztowy, widget: string }
+          - { name: city, label: Miasto, widget: string }
+          - { name: nip, label: NIP, widget: string }
+          - { name: email, label: E-mail firmowy, widget: string }
+          - name: phones
+            label: Telefony (pierwszy jest w nagłówku i na przyciskach „Zadzwoń”)
+            label_singular: telefon
+            widget: list
+            field: { name: phone, label: Numer, widget: string }
+          - { name: region, label: Obszar działania (stopka), widget: string }
+          - { name: footer_tagline, label: Hasło w stopce, widget: text }
+          - { name: facebook, label: Facebook (link), widget: string, required: false }
+          - { name: instagram, label: Instagram (link), widget: string, required: false }
+          - { name: cta_title, label: Pasek „Planujesz budowę…” — tytuł, widget: string }
+          - { name: cta_text, label: Pasek „Planujesz budowę…” — tekst, widget: string }
+          - { name: description, label: Opis firmy dla Google (dane strukturalne), widget: text }
+          - name: quote_subject
+            label: Przycisk „Zapytaj o wycenę” — temat e-maila
+            widget: string
+          - name: quote_body
+            label: Przycisk „Zapytaj o wycenę” — treść e-maila
+            widget: text

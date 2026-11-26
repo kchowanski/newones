@@ -1,0 +1,39 @@
+{#- Powtarzalne fragmenty stron -#}
+
+{#- Zdjęcie z wersjami w kilku rozmiarach. extra: dodatkowe atrybuty, np. 'loading="lazy"' -#}
+{% macro img(src, alt="", sizes="100vw", extra="") -%}
+<img src="{{ src | imgSrc(1800) }}" alt="{{ alt }}"{% if extra %} {{ extra | safe }}{% endif %} srcset="{{ src | imgSrcset('wide') }}" sizes="{{ sizes }}" decoding="async">
+{%- endmacro %}
+
+{#- Baner na górze podstrony -#}
+{% macro pageHero(h) -%}
+    <section class="page-hero">
+      <div class="page-hero__bg">{{ img(h.image) }}</div>
+      <div class="wrap">
+        <span class="eyebrow">{{ h.eyebrow }}</span>
+        <h1>{{ h.title }}</h1>
+        <p>{{ h.text }}</p>
+      </div>
+    </section>
+{%- endmacro %}
+
+{#- Akordeon z etapami (Budowa, Wykończenia) -#}
+{% macro steps(list) -%}
+          <div class="steps">
+{%- for s in list %}
+            <details class="step{% if s.featured %} step--featured{% endif %}"{% if loop.first %} open{% endif %}>
+              <summary><span class="step__title">{{ s.title }}{% if s.note %} <span class="muted">({{ s.note }})</span>{% endif %}{% if s.badge %} <span class="badge">{{ s.badge }}</span>{% endif %}</span></summary>
+              <div class="step__body">{{ s.body | md | safe }}</div>
+            </details>
+{%- endfor %}
+          </div>
+{%- endmacro %}
+
+{#- Galeria z powiększeniem (lightbox) -#}
+{% macro gallery(photos, altPrefix) -%}
+        <div class="gallery">
+{%- for p in photos %}
+          <button type="button" data-full="{{ p.image | imgSrc(2000, 'full') }}"><img src="{{ p.image | imgSrc(800, 'thumb') }}" alt="{{ p.alt or (altPrefix + ' — zdjęcie ' + loop.index) }}" loading="lazy" srcset="{{ p.image | imgSrcset('thumb') }}" sizes="(max-width: 600px) 50vw, 300px" decoding="async"></button>
+{%- endfor %}
+        </div>
+{%- endmacro %}

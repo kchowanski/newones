@@ -1,0 +1,17 @@
+{
+  "seo": {
+    "title": "Kontakt — New Ones | Budowa i wykończenia Poznań",
+    "description": "Skontaktuj się z New Ones: ul. Św. Marcin 29/8, 61-806 Poznań. Tel. 726 186 753, 791 906 032, e-mail biuro@newones.pl."
+  },
+  "hero": {
+    "eyebrow": "Kontakt",
+    "title": "Porozmawiajmy o Twojej inwestycji",
+    "text": "Zadzwoń lub napisz — odpowiemy i umówimy się na rozmowę o projekcie.",
+    "image": "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=1800&q=75"
+  },
+  "people": [
+    { "name": "Robert Majdecki", "phone": "726 186 753", "email": "robert@newones.pl" },
+    { "name": "Mateusz Sobczyk", "phone": "791 906 032", "email": "biuro@newones.pl" }
+  ],
+  "quote_text": "Chcesz wycenę? Napisz nam, gdzie jest inwestycja, jaki zakres prac i metraż — odpiszemy z propozycją terminu rozmowy."
+}

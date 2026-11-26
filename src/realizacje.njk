@@ -1,0 +1,71 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "realizacje.html",
+  eleventyComputed: { seo: (data) => data.realizacje.seo },
+}
+---
+{%- from "macros.njk" import img, pageHero, gallery -%}
+{%- set d = realizacje -%}
+{{ pageHero(d.hero) }}
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="chooser">
+          <a class="tile" href="#budowy">
+            <span class="tile__img">{{ img(d.builds.tile_image, "", "(max-width: 900px) 100vw, 50vw") }}</span>
+            <span class="tile__arrow">↓</span>
+            <h2>Budowy</h2>
+            <p>{{ d.builds.tile_text }}</p>
+          </a>
+          <a class="tile" href="#wnetrza">
+            <span class="tile__img">{{ img(d.interiors.tile_image, "", "(max-width: 900px) 100vw, 50vw") }}</span>
+            <span class="tile__arrow">↓</span>
+            <h2>Wnętrza</h2>
+            <p>{{ d.interiors.tile_text }}</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface" id="budowy">
+      <div class="wrap">
+        <div class="gallery-head">
+          <div>
+            <span class="eyebrow">Galeria</span>
+            <h2>Budowy</h2>
+          </div>
+          <a class="gallery-switch" href="#wnetrza">Przejdź do wnętrz ↓</a>
+        </div>
+{{ gallery(d.builds.photos, "Budowa") }}
+      </div>
+    </section>
+
+    <section class="section" id="wnetrza">
+      <div class="wrap">
+        <div class="gallery-head">
+          <div>
+            <span class="eyebrow">Galeria</span>
+            <h2>Wnętrza</h2>
+          </div>
+          <a class="gallery-switch" href="#budowy">Wróć do budów ↑</a>
+        </div>
+{{ gallery(d.interiors.photos, "Wnętrze") }}
+      </div>
+    </section>
+
+    <dialog class="lightbox" aria-label="Podgląd zdjęcia">
+      <button type="button" class="lightbox__close" aria-label="Zamknij">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="lightbox__stage"><img src="" alt=""></div>
+      <div class="lightbox__bar">
+        <button type="button" class="lightbox__prev" aria-label="Poprzednie zdjęcie">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="lightbox__count" aria-live="polite"></span>
+        <button type="button" class="lightbox__next" aria-label="Następne zdjęcie">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </dialog>

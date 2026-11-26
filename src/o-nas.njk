@@ -1,0 +1,61 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "o-nas.html",
+  eleventyComputed: { seo: (data) => data.onas.seo },
+}
+---
+{%- from "macros.njk" import img, pageHero -%}
+{%- set d = onas -%}
+{{ pageHero(d.hero) }}
+
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">{{ d.intro.eyebrow }}</span>
+          <h2>{{ d.intro.title }}</h2>
+          <p class="lead">{{ d.intro.lead }}</p>
+          <p class="muted">{{ d.intro.text }}</p>
+        </div>
+        <div class="split__media">
+          {{ img(d.intro.image, d.intro.image_alt, "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">{{ d.team.eyebrow }}</span>
+          <h2>{{ d.team.title }}</h2>
+        </div>
+        <div class="people">
+{%- for p in d.team.people %}
+          <article class="person">
+            <img src="{{ (p.photo or '/assets/img/placeholder.svg') | imgSrc(800, 'single') }}" alt="{{ p.name }}" loading="lazy">
+            <h3>{{ p.name }}</h3>
+            <div class="person__role">{{ p.role }}</div>
+            <p>{{ p.bio }}</p>
+          </article>
+{%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">{{ d.values.eyebrow }}</span>
+          <h2>{{ d.values.title }}</h2>
+        </div>
+        <div class="values">
+{%- for v in d.values.items %}
+          <div class="value">
+            <span class="value__num">{{ loop.index | pad2 }}</span>
+            <h3>{{ v.title }}</h3>
+            <p>{{ v.text }}</p>
+          </div>
+{%- endfor %}
+        </div>
+      </div>
+    </section>

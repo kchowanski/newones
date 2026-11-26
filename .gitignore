@@ -10,3 +10,8 @@ desktop.ini
 
 # Materiały źródłowe od klienta (oryginały zdjęć, teksty) — nie publikować
 _materialy/
+
+# Budowanie strony
+node_modules/
+_site/
+.cache/

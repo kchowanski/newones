@@ -1,0 +1,50 @@
+{
+  "seo": {
+    "title": "Budowa lokali mieszkalnych i usługowych — New Ones Poznań",
+    "description": "Generalne wykonawstwo w Poznaniu: od prac ziemnych i fundamentów, przez stan surowy, instalacje, po stan deweloperski. Twój spokój na każdym etapie."
+  },
+  "hero": {
+    "eyebrow": "Budowa",
+    "title": "Budowa lokali mieszkalnych, usługowych i innych obiektów",
+    "text": "Twój spokój na każdym etapie.",
+    "image": "https://images.unsplash.com/photo-1630298465577-3924a8b0e110?auto=format&fit=crop&w=1800&q=75"
+  },
+  "process": {
+    "eyebrow": "Budowa krok po kroku",
+    "title": "Od wbicia pierwszej łopaty po oddanie gotowego obiektu",
+    "lead": "Bierzemy na siebie pełną odpowiedzialność za koordynację wszystkich etapów prac budowlanych. Zobacz, jak wygląda proces budowy z generalnym wykonawcą:",
+    "steps": [
+      {
+        "title": "Prace ziemne i fundamenty",
+        "body": "Ogrodzenie budowy, tyczenie budynku, wykop, zbrojenie i wylanie solidnych fundamentów wraz z izolacją to baza każdego obiektu — my zadbamy o to, by wszystko było jak należy!"
+      },
+      {
+        "title": "Stan surowy otwarty",
+        "body": "Wznoszenie ścian nośnych i działowych, szalowanie słupów, podciągów, wylewanie stropów i biegów schodowych oraz więźba i konstrukcja dachu. Na każdym z tych etapów wymagana jest kontrola jakości, aby kolejne prace mogły przebiegać bez przeszkód — z New Ones możesz spać spokojnie, dopilnujemy każdego detalu!"
+      },
+      {
+        "title": "Stan surowy zamknięty",
+        "body": "Do tego etapu zaliczamy montaż pokrycia dachowego, stolarki okiennej i drzwi zewnętrznych. Teraz budynek jest zabezpieczony przed warunkami atmosferycznymi."
+      },
+      {
+        "title": "Instalacje sanitarne i elektryczne",
+        "body": "Rozprowadzenie instalacji elektrycznej, wodno-kanalizacyjnej, grzewczej (np. podłogówki) oraz rekuperacji i klimatyzacji — nasi sprawdzeni wykonawcy zadbają o Twój komfort użytkowania lokalu."
+      },
+      {
+        "title": "Stan deweloperski",
+        "note": "ostatni szlif",
+        "body": "Wykonanie wylewek (posadzek), tynków wewnętrznych, ocieplenie poddasza oraz wykonanie elewacji zewnętrznej wraz z ociepleniem. Ten etap zamyka proces „grubej budowlanki”. Tak wykonany obiekt można z radością oddać w ręce klienta lub przekazać New Ones do dalszych prac związanych z wykończeniem wnętrza Twojego lokalu."
+      }
+    ],
+    "image": "https://images.unsplash.com/photo-1563166423-482a8c14b2d6?auto=format&fit=crop&w=1800&q=75",
+    "image_alt": "Budowa realizowana przez New Ones",
+    "caption": "Realizacja New Ones"
+  },
+  "next": {
+    "eyebrow": "A potem?",
+    "title": "Budynek gotowy — czas na wnętrza",
+    "lead": "Po stanie deweloperskim możemy płynnie przejść do wykończenia. Jeden wykonawca, jedna odpowiedzialność, zero przestojów między ekipami.",
+    "image": "https://images.unsplash.com/photo-1757924461488-ef9ad0670978?auto=format&fit=crop&w=1800&q=75",
+    "image_alt": "Wykończone wnętrze"
+  }
+}

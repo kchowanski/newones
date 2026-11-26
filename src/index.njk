@@ -1,0 +1,111 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "index.html",
+  schema: true,
+  eleventyComputed: { seo: (data) => data.home.seo },
+}
+---
+{%- from "macros.njk" import img -%}
+{%- set d = home -%}
+    <section class="hero">
+      <div class="hero__text">
+        <div class="hero__brand">{{ d.hero.brand }}</div>
+        <h1>{{ d.hero.title }} <span class="accent">{{ d.hero.title_accent }}</span></h1>
+        <p class="lead">{{ d.hero.lead | mdi | safe }}</p>
+        <div class="btn-row">
+          <a class="btn" href="budowa.html">Etapy budowy <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="wykonczenia.html">Wykończenia <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="hero__media">
+        {{ img(d.hero.image, d.hero.image_alt, "(max-width: 900px) 100vw, 52vw", 'fetchpriority="high"') }}
+        <svg class="hero__cut hero__cut--side" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 0,100" fill="#0d0d0d"/><line x1="100" y1="0" x2="0" y2="100" stroke="#ef7117" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <svg class="hero__cut hero__cut--bottom" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,100 100,0 100,100" fill="#0d0d0d"/><line x1="0" y1="100" x2="100" y2="0" stroke="#ef7117" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">{{ d.services.eyebrow }}</span>
+          <h2>{{ d.services.title }}</h2>
+        </div>
+        <div class="tiles">
+          <a class="tile tile--build" href="budowa.html">
+            <span class="tile__img">{{ img(d.services.build_image, "", "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}</span>
+            <span class="tile__arrow">→</span>
+            <h3>Budowa od zera</h3>
+            <p>{{ d.services.build_text }}</p>
+          </a>
+          <a class="tile tile--orange tile--finish" href="wykonczenia.html">
+            <span class="tile__arrow">→</span>
+            <h3>Wykończenia<br>pod klucz</h3>
+            <p>{{ d.services.finish_text }}</p>
+          </a>
+          <a class="tile tile--about" href="o-nas.html">
+            <span class="tile__arrow">→</span>
+            <h3>O nas</h3>
+            <p>{{ d.services.about_text }}</p>
+          </a>
+          <a class="tile tile--gallery" href="realizacje.html">
+            <span class="tile__arrow">→</span>
+            <h3>Realizacje</h3>
+            <p>{{ d.services.gallery_text }}</p>
+          </a>
+          <a class="tile tile--contact" href="kontakt.html">
+            <span class="tile__arrow">→</span>
+            <h3>Kontakt</h3>
+            <p>{{ site.street }}, {{ site.city }}</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--surface">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">{{ d.about.eyebrow }}</span>
+          <h2>{{ d.about.title }}</h2>
+          <p class="lead">{{ d.about.lead }}</p>
+          <p class="muted">{{ d.about.text }}</p>
+          <a class="btn btn--ghost" href="o-nas.html">Poznaj nas <span class="arrow">→</span></a>
+        </div>
+        <div class="split__media">
+          {{ img(d.about.image, d.about.image_alt, "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="nuance">
+          <span class="eyebrow">{{ d.nuance.eyebrow }}</span>
+          <h2>{{ d.nuance.title }}</h2>
+          <p>{{ d.nuance.text }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="gallery-head">
+          <div>
+            <span class="eyebrow">{{ d.realizations.eyebrow }}</span>
+            <h2>{{ d.realizations.title }}</h2>
+          </div>
+        </div>
+        <div class="chooser">
+          <a class="tile" href="realizacje.html#budowy">
+            <span class="tile__img">{{ img(d.realizations.build_image, "", "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}</span>
+            <span class="tile__arrow">→</span>
+            <h3>Budowy</h3>
+          </a>
+          <a class="tile" href="realizacje.html#wnetrza">
+            <span class="tile__img">{{ img(d.realizations.interior_image, "", "(max-width: 900px) 100vw, 50vw", 'loading="lazy"') }}</span>
+            <span class="tile__arrow">→</span>
+            <h3>Wnętrza</h3>
+          </a>
+        </div>
+      </div>
+    </section>

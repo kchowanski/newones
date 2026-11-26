@@ -1,10 +1,4 @@
 {
-  "seo": {
-    "title": "New Ones — budowa i wykończenia wnętrz pod klucz | Poznań",
-    "description": "New Ones — generalny wykonawca z Poznania. Budowa lokali mieszkalnych i usługowych od fundamentów oraz kompleksowe wykończenia wnętrz pod klucz.",
-    "og_title": "New Ones — Budujemy od podstaw. Wykańczamy pod klucz.",
-    "og_description": "Kompleksowa realizacja budowy i wykończenia wnętrz w Poznaniu i okolicach."
-  },
   "hero": {
     "brand": "New Ones · Poznań",
     "title": "Budujemy od podstaw.",
@@ -40,5 +34,11 @@
     "title": "Zobacz, co już zbudowaliśmy",
     "build_image": "https://images.unsplash.com/photo-1593786267440-550458cc882a?auto=format&fit=crop&w=1800&q=75",
     "interior_image": "https://images.unsplash.com/photo-1682184805271-11671b7ecf4c?auto=format&fit=crop&w=1800&q=75"
+  },
+  "seo": {
+    "title": "New Ones — budowa i wykończenia wnętrz pod klucz | Poznań",
+    "description": "New Ones — generalny wykonawca z Poznania. Budowa lokali mieszkalnych i usługowych od fundamentów oraz kompleksowe wykończenia wnętrz pod klucz.",
+    "og_title": "New Ones — Budujemy od podstaw. Wykańczamy pod klucz.",
+    "og_description": "Kompleksowa realizacja budowy i wykończenia wnętrz w Poznaniu i okolicach."
   }
 }

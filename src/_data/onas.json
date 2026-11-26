@@ -1,8 +1,4 @@
 {
-  "seo": {
-    "title": "O nas — New Ones | Budowa i wykończenia Poznań",
-    "description": "Poznaj zespół New Ones — fachowców z Poznania, którzy biorą pełną odpowiedzialność za budowę i wykończenie Twojej inwestycji."
-  },
   "hero": {
     "eyebrow": "O nas",
     "title": "Budownictwo to dla nas rzemiosło",
@@ -39,9 +35,22 @@
     "eyebrow": "Na czym się opieramy",
     "title": "Jak pracujemy",
     "items": [
-      { "title": "Nowoczesne technologie", "text": "Stosujemy sprawdzone materiały i aktualne rozwiązania techniczne." },
-      { "title": "Organizacja", "text": "Koordynujemy wszystkie ekipy i dostawy, żebyś nie musiał tego robić Ty." },
-      { "title": "Terminowość", "text": "Ustalamy harmonogram i trzymamy się go — od pierwszego dnia do odbioru." }
+      {
+        "title": "Nowoczesne technologie",
+        "text": "Stosujemy sprawdzone materiały i aktualne rozwiązania techniczne."
+      },
+      {
+        "title": "Organizacja",
+        "text": "Koordynujemy wszystkie ekipy i dostawy, żebyś nie musiał tego robić Ty."
+      },
+      {
+        "title": "Terminowość",
+        "text": "Ustalamy harmonogram i trzymamy się go — od pierwszego dnia do odbioru."
+      }
     ]
+  },
+  "seo": {
+    "title": "O nas — New Ones | Budowa i wykończenia Poznań",
+    "description": "Poznaj zespół New Ones — fachowców z Poznania, którzy biorą pełną odpowiedzialność za budowę i wykończenie Twojej inwestycji."
   }
 }

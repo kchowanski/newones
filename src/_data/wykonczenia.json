@@ -1,8 +1,4 @@
 {
-  "seo": {
-    "title": "Wykończenia wnętrz pod klucz — New Ones Poznań",
-    "description": "Wykończenia wnętrz pod klucz w Poznaniu: analiza projektu, zamówienie materiałów, instalacje, prace przygotowawcze, wykończeniowe i montażowe — oraz sprzątanie po remoncie."
-  },
   "hero": {
     "eyebrow": "Wykończenia",
     "title": "Od surowych ścian po gotowe do zamieszkania przestrzenie",
@@ -55,5 +51,9 @@
     "lead": "Najlepiej o naszej pracy świadczą zdjęcia — zajrzyj do galerii wnętrz.",
     "image": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1800&q=75",
     "image_alt": "Detal wykończenia łazienki"
+  },
+  "seo": {
+    "title": "Wykończenia wnętrz pod klucz — New Ones Poznań",
+    "description": "Wykończenia wnętrz pod klucz w Poznaniu: analiza projektu, zamówienie materiałów, instalacje, prace przygotowawcze, wykończeniowe i montażowe — oraz sprzątanie po remoncie."
   }
 }

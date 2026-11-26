@@ -1,8 +1,4 @@
 {
-  "seo": {
-    "title": "Budowa lokali mieszkalnych i usługowych — New Ones Poznań",
-    "description": "Generalne wykonawstwo w Poznaniu: od prac ziemnych i fundamentów, przez stan surowy, instalacje, po stan deweloperski. Twój spokój na każdym etapie."
-  },
   "hero": {
     "eyebrow": "Budowa",
     "title": "Budowa lokali mieszkalnych, usługowych i innych obiektów",
@@ -46,5 +42,9 @@
     "lead": "Po stanie deweloperskim możemy płynnie przejść do wykończenia. Jeden wykonawca, jedna odpowiedzialność, zero przestojów między ekipami.",
     "image": "https://images.unsplash.com/photo-1757924461488-ef9ad0670978?auto=format&fit=crop&w=1800&q=75",
     "image_alt": "Wykończone wnętrze"
+  },
+  "seo": {
+    "title": "Budowa lokali mieszkalnych i usługowych — New Ones Poznań",
+    "description": "Generalne wykonawstwo w Poznaniu: od prac ziemnych i fundamentów, przez stan surowy, instalacje, po stan deweloperski. Twój spokój na każdym etapie."
   }
 }

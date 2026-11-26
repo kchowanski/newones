@@ -3,7 +3,10 @@
   layout: "base.njk",
   permalink: "kontakt.html",
   hideCta: true,
-  eleventyComputed: { seo: (data) => data.kontakt.seo },
+  eleventyComputed: {
+    seo: (data) => data.kontakt.seo,
+    ogImage: (data) => data.kontakt.hero.image,
+  },
 }
 ---
 {%- from "macros.njk" import pageHero -%}

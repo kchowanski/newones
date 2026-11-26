@@ -79,7 +79,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 
 h1, h2, h3, h4 {
@@ -349,6 +349,9 @@ p { margin: 0 0 1em; }
 .page-hero .wrap { position: relative; padding-bottom: clamp(36px, 6vw, 64px); }
 .page-hero h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); max-width: 22ch; margin-bottom: .3em; }
 .page-hero p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: #d9d4ce; max-width: 60ch; margin: 0; }
+/* Strona 404: baner bez zdjęcia */
+.page-hero--plain { min-height: clamp(420px, 60vh, 600px); align-items: center; }
+.page-hero--plain .btn-row { margin-top: 32px; }
 
 /* ---------- Tiles (home) ---------- */
 .tiles {

@@ -51,6 +51,23 @@ function imgSrcset(src, kind = "wide") {
   return localStats(src, kind).map((s) => `${s.url} ${s.width}w`).join(", ");
 }
 
+// width/height największej wersji (proporcje dla przeglądarki); dla zdjęć z Unsplash nieznane
+function imgDims(src, kind = "wide") {
+  if (!src || isRemote(src) || isSvg(src)) return "";
+  const s = localStats(src, kind).at(-1);
+  return `width="${s.width}" height="${s.height}"`;
+}
+
+// Zdjęcie do podglądu linku (Facebook, WhatsApp…): JPEG 1200 px, pełny adres URL
+function ogImage(src, siteUrl) {
+  if (!src || isSvg(src)) return "";
+  if (isRemote(src)) return `${src.split("?")[0]}?fit=crop&w=1200&h=630&q=80&fm=jpg`;
+  const file = localPath(src);
+  const opts = { ...IMG_OPTS, formats: ["jpeg"], widths: [1200], sharpJpegOptions: { quality: 82 } };
+  pending.push(Image(file, opts));
+  return `${siteUrl}/${Image.statsSync(file, opts).jpeg[0].url}`;
+}
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
@@ -58,6 +75,8 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("imgSrc", imgSrc);
   eleventyConfig.addFilter("imgSrcset", imgSrcset);
+  eleventyConfig.addFilter("imgDims", imgDims);
+  eleventyConfig.addFilter("ogImage", ogImage);
 
   // Markdown: cały blok (akapity) i pojedyncza linijka (np. **pogrubienie** w leadzie)
   eleventyConfig.addFilter("md", (s) => md.render(String(s || "")).trim());

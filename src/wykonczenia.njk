@@ -2,7 +2,10 @@
 {
   layout: "base.njk",
   permalink: "wykonczenia.html",
-  eleventyComputed: { seo: (data) => data.wykonczenia.seo },
+  eleventyComputed: {
+    seo: (data) => data.wykonczenia.seo,
+    ogImage: (data) => data.wykonczenia.hero.image,
+  },
 }
 ---
 {%- from "macros.njk" import img, pageHero, steps -%}

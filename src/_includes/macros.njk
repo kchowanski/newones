@@ -2,7 +2,7 @@
 
 {#- Zdjęcie z wersjami w kilku rozmiarach. extra: dodatkowe atrybuty, np. 'loading="lazy"' -#}
 {% macro img(src, alt="", sizes="100vw", extra="") -%}
-<img src="{{ src | imgSrc(1800) }}" alt="{{ alt }}"{% if extra %} {{ extra | safe }}{% endif %} srcset="{{ src | imgSrcset('wide') }}" sizes="{{ sizes }}" decoding="async">
+<img src="{{ src | imgSrc(1800) }}" alt="{{ alt }}"{% if src | imgDims %} {{ src | imgDims | safe }}{% endif %}{% if extra %} {{ extra | safe }}{% endif %} srcset="{{ src | imgSrcset('wide') }}" sizes="{{ sizes }}" decoding="async">
 {%- endmacro %}
 
 {#- Baner na górze podstrony -#}
@@ -33,7 +33,7 @@
 {% macro gallery(photos, altPrefix) -%}
         <div class="gallery">
 {%- for p in photos %}
-          <button type="button" data-full="{{ p.image | imgSrc(2000, 'full') }}"><img src="{{ p.image | imgSrc(800, 'thumb') }}" alt="{{ p.alt or (altPrefix + ' — zdjęcie ' + loop.index) }}" loading="lazy" srcset="{{ p.image | imgSrcset('thumb') }}" sizes="(max-width: 600px) 50vw, 300px" decoding="async"></button>
+          <button type="button" data-full="{{ p.image | imgSrc(2000, 'full') }}"><img src="{{ p.image | imgSrc(800, 'thumb') }}" alt="{{ p.alt or (altPrefix + ' — zdjęcie ' + loop.index) }}"{% if p.image | imgDims('thumb') %} {{ p.image | imgDims('thumb') | safe }}{% endif %} loading="lazy" srcset="{{ p.image | imgSrcset('thumb') }}" sizes="(max-width: 600px) 50vw, 300px" decoding="async"></button>
 {%- endfor %}
         </div>
 {%- endmacro %}

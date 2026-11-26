@@ -1,5 +1,6 @@
 {#- Wspólny szkielet wszystkich podstron: <head>, nagłówek, stopka, pasek kontaktu na telefonie.
-    Strona ustawia w front matter: seo (dane z _data), og (opcjonalnie), schema (opcjonalnie). -#}
+    Strona ustawia w front matter: seo (dane z _data), ogImage (zdjęcie do podglądu linku),
+    schema (dane strukturalne firmy), hideCta, isErrorPage (strona 404). -#}
 {%- set phone = site.phones[0] -%}
 {%- set quoteHref = site.email | mailto(site.quote_subject, site.quote_body) -%}
 {%- set nav = [
@@ -18,13 +19,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if isErrorPage %}
+  {#- 404 działa pod dowolnym adresem, więc linki względne liczymy od katalogu strony #}
+  <base href="{{ build.basePath }}">
+  <meta name="robots" content="noindex">
+{%- endif %}
   <title>{{ seo.title }}</title>
   <meta name="description" content="{{ seo.description }}">
-{%- if seo.og_title %}
-  <meta property="og:title" content="{{ seo.og_title }}">
-  <meta property="og:description" content="{{ seo.og_description }}">
+{%- if not isErrorPage %}
+{%- set ogImg = ogImage | ogImage(build.siteUrl) %}
+  <meta property="og:title" content="{{ seo.og_title or seo.title }}">
+  <meta property="og:description" content="{{ seo.og_description or seo.description }}">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:url" content="{{ build.siteUrl }}/{{ '' if page.url == '/' else page.url | replace('/', '', 1) }}">
+{%- if ogImg %}
+  <meta property="og:image" content="{{ ogImg }}">
+  <meta name="twitter:card" content="summary_large_image">
+{%- endif %}
 {%- endif %}
   <meta name="theme-color" content="#0d0d0d">
   <meta name="color-scheme" content="dark">
@@ -58,7 +71,9 @@
 {%- endif %}
 </head>
 <body>
+{%- if not isErrorPage %}
   <a class="skip-link" href="#main">Przejdź do treści</a>
+{%- endif %}
 
   <header class="site-header">
     <div class="wrap">

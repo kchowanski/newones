@@ -1,0 +1,24 @@
+---js
+{
+  layout: "base.njk",
+  permalink: "404.html",
+  isErrorPage: true,
+  seo: {
+    title: "Nie znaleziono strony — New Ones",
+    description: "Ta strona nie istnieje.",
+  },
+}
+---
+{#- Strona błędu (GitHub Pages pokazuje ją pod każdym nieistniejącym adresem). Treść stała, nie ma jej w panelu. -#}
+    <section class="page-hero page-hero--plain">
+      <div class="wrap">
+        <span class="eyebrow">Błąd 404</span>
+        <h1>Nie ma takiej strony</h1>
+        <p>Adres mógł się zmienić albo zawiera literówkę. Zacznij od strony głównej albo zajrzyj do naszych realizacji.</p>
+        <div class="btn-row">
+          <a class="btn" href="index.html">Strona główna <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="realizacje.html">Realizacje <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="kontakt.html">Kontakt <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>

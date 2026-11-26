@@ -41,6 +41,16 @@ Nie wrzucaj oryginałów z telefonu bezpośrednio przez github.com — ominą to
 **Zmiana układu strony** (nowa sekcja, nowe pole): dodaj pole do pliku JSON w `src/_data/`,
 użyj go w szablonie `src/*.njk` i dopisz do `src/admin/config.yml`, żeby było widoczne w panelu.
 
+## Aktualizacja panelu
+Panel (Sveltia CMS) ładuje się w przypiętej wersji z kontrolą integralności (`src/admin/index.html`),
+bo ten skrypt ma dostęp do tokenu z prawem zapisu. Aby zaktualizować (np. 2–3 razy w roku):
+1. Wybierz wersję sprzed co najmniej 2 tygodni z https://www.npmjs.com/package/@sveltia/cms?activeTab=versions
+2. Policz skrót i podmień numer wersji oraz `integrity`:
+   ```
+   curl -s https://unpkg.com/@sveltia/cms@WERSJA/dist/sveltia-cms.js | openssl dgst -sha384 -binary | openssl base64 -A
+   ```
+   (wynik poprzedź `sha384-`). Po wdrożeniu sprawdź, czy panel się otwiera.
+
 ## Fonty
 Bebas Neue i Montserrat (licencja SIL OFL) są w `assets/fonts/` i ładują się z tej strony, a nie z serwerów
 Google (bez przekazywania adresów IP odwiedzających do Google). Deklaracje `@font-face` są na początku `style.css`.
